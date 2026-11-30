@@ -6,7 +6,7 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.responses import FileResponse
 import edge_tts
 
-app = FastAPI(title="Layira API")
+app = FastAPI(title="SvaraKin API")
 WORK_DIR = Path("temp_jobs")
 WORK_DIR.mkdir(exist_ok=True)
 
