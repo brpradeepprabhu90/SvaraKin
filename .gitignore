@@ -1,0 +1,18 @@
+# Virtual environments
+aac_rvc_venv/
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large ML weights, indexes, and audio datasets
+*.pth
+*.pt
+*.onnx
+*.index
+*.wav
+*.mp3
+logs/
+data/
