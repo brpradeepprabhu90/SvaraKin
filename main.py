@@ -28,32 +28,50 @@ class Gender(str, Enum):
     boy = "boy"
     girl = "girl"
 
+BOY_PROFILES: dict[int, tuple[float, float, float]] = {
+    3:  (310.0, 1.24, 0.40),
+    4:  (300.0, 1.21, 0.38),
+    5:  (290.0, 1.18, 0.35),
+    6:  (280.0, 1.16, 0.33),
+    7:  (270.0, 1.14, 0.31),
+    8:  (260.0, 1.13, 0.30),
+    9:  (250.0, 1.11, 0.28),
+    10: (240.0, 1.10, 0.27),
+    11: (228.0, 1.09, 0.26),
+    12: (215.0, 1.08, 0.25),
+    13: (185.0, 1.05, 0.20),  # Early voice drop
+    14: (160.0, 1.03, 0.16),
+    15: (142.0, 1.01, 0.14),
+    16: (130.0, 1.00, 0.12),
+    17: (125.0, 1.00, 0.10),
+    18: (120.0, 1.00, 0.10),
+}
+
+GIRL_PROFILES: dict[int, tuple[float, float, float]] = {
+    3:  (315.0, 1.25, 0.65),
+    4:  (305.0, 1.22, 0.68),
+    5:  (295.0, 1.20, 0.70),
+    6:  (285.0, 1.18, 0.72),
+    7:  (275.0, 1.16, 0.74),
+    8:  (268.0, 1.15, 0.75),
+    9:  (260.0, 1.13, 0.76),
+    10: (252.0, 1.12, 0.78),
+    11: (246.0, 1.11, 0.79),
+    12: (240.0, 1.10, 0.80),
+    13: (234.0, 1.08, 0.82),
+    14: (228.0, 1.06, 0.84),
+    15: (223.0, 1.04, 0.85),
+    16: (218.0, 1.02, 0.85),
+    17: (215.0, 1.00, 0.85),
+    18: (212.0, 1.00, 0.85),
+}
+
 
 def get_acoustic_profile(age: int, gender: Gender) -> tuple[float, float, float]:
-    """Returns (target_median_f0_hz, formant_shift_ratio, default_blend_ratio)."""
-    if gender == Gender.boy:
-        if age <= 5:
-            return 300.0, 1.18, 0.35
-        elif age <= 9:
-            return 270.0, 1.13, 0.30
-        elif age <= 12:
-            return 215.0, 1.08, 0.25
-        elif age <= 15:
-            return 155.0, 1.02, 0.15
-        else:
-            return 125.0, 1.00, 0.10
-    else:  # Gender.girl
-        if age <= 5:
-            return 285.0, 1.20, 0.70
-        elif age <= 9:
-            return 260.0, 1.15, 0.75
-        elif age <= 12:
-            return 240.0, 1.10, 0.80
-        elif age <= 15:
-            return 225.0, 1.05, 0.85
-        else:
-            return 215.0, 1.00, 0.85
-
+    """Returns (target_median_f0_hz, formant_shift_ratio, default_blend_ratio) for each age (3-18)."""
+    clamped_age = max(3, min(18, age))
+    profiles = BOY_PROFILES if gender == Gender.boy else GIRL_PROFILES
+    return profiles[clamped_age]
 
 def blend_norm(a: torch.Tensor, b: torch.Tensor, wa: float, wb: float) -> torch.Tensor:
     """Blends two embeddings while preserving original vector magnitude."""
